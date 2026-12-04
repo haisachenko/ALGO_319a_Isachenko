@@ -2,128 +2,130 @@
 #include <cmath>
 using namespace std;
 
-// If25.
-//Для даного цілого x знайти значення наступної функції f,
-//що приймає значення цілого типу:
-//f(x) = { −3 ⋅ x, якщо x ∈ [−2, 2], 2 ⋅ x, якщо x ∈ (−∞, −2) ∪ (2, ∞).
+//Оголошення функцій
 
-void task_if25(); // завдання 1 декларація функції
+// Figure35.
+//
 
-// If6
-// Дано два числа. Вивести більше з них.
+void task_Figure35(); // завдання 1 декларація функції
 
-void task_if6(); // завдання 2 декларація функції
+// Series21.
+// 
 
-// Geom35
-// Дано координати точки (x, y) та радіус (r)
-// Визначити чи входить точка до фігур заданого кольору
-// Вивести відповідне повідомлення.
+void task_Series21(); // завдання 2 декларація функції
 
-void task_geom35(); // завдання 3 декларація функції
-
-int main() {
-	int menu;
-	cout << "Task number (1, 2, 3): ";
-	cin >> menu;
-	// перемикання між завданнями
-	switch (menu)
-	{
-	case 1:
-		task_if25();
-		break; // Завдання 1
-	case 2:
-		task_if6();
-		break; // Завдання 2
-	case 3:
-		task_geom35();
-		break; // Завдання 3
-	default:
-		cout << "Input outside available options. (Select 1, 2 or 3)" << endl; //повідомлення про помилку
-	}
-	return 0;
+double funcFactorial(double k) {
+    int res = 1, i;
+    for (i = 2; i <= k; i++)
+        res *= i;
+    return res;
 }
+
+// Convergence26.
+// 
+void task_Convergence26(); // завдання 3 декларація функції
+
+int main () {
+int menu; // змінна для номера завдання
+do
+{// початок циклу
+cout << "Please select task: " << endl << "1. Figure35" << endl << "2. Series25" << endl << "3. Convergence26" << endl;
+cin >> menu; // Щоб вибрати номер завдання
+switch (menu) {
+case 1: task_Figure35(); break; // 1 - завдання 1
+case 2: task_Series21(); break; // 2 - завдання 2
+case 3: task_Convergence26(); break; // 3 - завдання 3
+case -1: cout << "Exit ..." << endl; break; // - 1 - вихід
+// інший номер - повторити
+default: cout << "Invalid Task. (Select 1, 2 or 3)" << endl;
+
+}
+} // кінець циклу
+while (menu != -1); // умова виконання: поки не -1
+return 0;
+}
+
 
 // Завдання 1
-void task_if25()
+void task_Figure35()
 {
-	int x, func;
-	cout << "- If 25 -" << endl;
-	cout << "Please input integer for x: ";
-	cin >> x;
-
-	if (cin) {
-		if (x <= 2 && x >= -2)
-			func = -3 * x;
-		else
-			func = 2*x;
-		cout << func;
-	}
-	else
-		cout << "Input not integer. Please try again" << endl;
-
-
-}
-
-// Завдання 2
-void task_if6()
-{
-	int A, B;
-	cout << "- If 6 -" << endl;
-	
-	// Ввод змінних
-	cout << "Input the first value: " << endl;
-	cin >> A;
-	cout << "Input the second value: " << endl;
-	cin >> B;
-	
-	// Порівняння через if
-	if (cin) {
-		if (A > B)
-			cout << A << " is the larger value.";
-		else if (B>A)
-			cout << B << " is the larger value.";
-	}
-	else
-		cout << "Your input was not a number. Please input a whole number" << endl;
-}
-
-// Завдання 3
-void task_geom35()
-{
-	double r;
-	double x, y;
-	cout << "- Geom 35 -" << endl;
-	
-	// Ввод змінних
-	cout << "Input radius: ";
+    int x; int y; int numInside = 0; int r; int i;
+    bool inSemiCircle; bool inTriangle;
+    
+    cout << "Input radius: ";
 	cin >> r;
 	
-	// Перевірка радіусу через if
-	if (cin.fail() || r <= 0)
-	{
-		cerr << "Please input a positive radius";
-		return;
-	}
 	cout << "Input coordinates (x, y): ";
 	cin >> x >> y;
-	// Перевірка координатів
-	if (!cin)
-	{
-		cout << "Please enter a number for the coordinates." << endl;
-		return;
-	}
-	// Розрахунок
-    double R2 = pow(r,2);
-    double side = sqrt((pow(r,2)/2));
-	double circle = pow(x-side, 2) + pow(y-side,2);
+    
+    
+    for (i = 0; i <= 100000; i++) { // loop
+        int xi = x+i;
+        int yi = y+i;
+        
+        // calculations
+        double R2 = pow(r,2); 
+        double side = sqrt((pow(r,2)/2));
+        double circle = pow(xi-side, 2) + pow(yi-side,2);
+        
+        inSemiCircle = xi <= 0 && yi >= 0 && circle <= r * r;
+        inTriangle = xi <= 0 && yi <= 0 && xi + yi >= -side;
+        
+        // checking if (xi, yi) is inside of the shapes and appending the number
+        if (inSemiCircle || inTriangle) {
+            numInside ++;
+        }
+    }
+    cout << "There are " << numInside << " points inside either area." << endl; // amount of points, given.
+    return;
+}
 
-	bool inInadequateShape =  x <= 0 && y >= 0 && circle <= r * r;
-	bool inTriangle = x <= 0 && y <= 0 && x + y >= -side;
-	
-	// Виведення результату
-	if (inInadequateShape || inTriangle) 
-	    cout << "The point is in the yellow area." << endl;
-	else
-	    cout << "The point isn't in the yellow area.";
-    return
+void task_Series21()
+{
+    int n; int k; double x; double calcTop; double calcFinal; double calcBottom; double sum;
+    
+    cout << "Input x and n" << endl;
+    cin >> x >> n;
+    sum = 0;
+    
+    for (int k = 0; k <= n; k++) { // Calculation Loop
+        calcTop = pow(-1, k)*pow(x, 0.5+k);
+        calcBottom = funcFactorial(1+(2*k)); 
+        calcFinal = calcTop / calcBottom;
+        sum += calcFinal;
+        
+        if (k % 4 != 0) cout << sum << endl; // виводимо кожен 4-ий 
+        
+    }
+    cout << "The answer is " << -0.5 + pow(sum, x) << endl; // answer
+    
+    return;
+}
+
+void task_Convergence26()
+{
+    double x; int n; double u; double sum; double calcTop; double calcBottom;
+    double g = 1E+20;
+    double e = 1E-20;
+    n = 1;
+    cout << "Input x: " << endl;
+    cin >> x;
+    
+    // Calculate first u.
+    calcTop = pow(-1.0, n) * pow(3 * x - 1, n - 1);
+    calcBottom = pow(sqrt(n) * x, 3);
+    u = calcTop / calcBottom;
+    sum = u;
+    
+    while (fabs(u) >= e && fabs(u) <= g) { // loop
+        cout << u << endl;
+        n += 1;
+        calcTop = pow(-1.0, n) * pow(3 * x - 1, n - 1);
+        calcBottom = pow(sqrt(n) * x, 3);
+        u = calcTop / calcBottom;
+        sum += u;
+        
+    cout << u << endl;
+    cout << "Sum is: " << sum << endl; // answer
+    }
 }
