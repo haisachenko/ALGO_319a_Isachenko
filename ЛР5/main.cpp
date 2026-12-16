@@ -14,7 +14,7 @@ void task_Figure35(); // завдання 1 декларація функції
 
 void task_Series21(); // завдання 2 декларація функції
 
-double funcFactorial(double k) {
+double funcFactorial(double k) { // factorial calculation for series21
     int res = 1, i;
     for (i = 2; i <= k; i++)
         res *= i;
@@ -118,12 +118,12 @@ void task_Convergence26()
     sum = u;
     
     while (fabs(u) >= e && fabs(u) <= g) { // loop
-        cout << u << endl;
+        cout << u << endl; // callout current element
         n += 1;
         calcTop = pow(-1.0, n) * pow(3 * x - 1, n - 1);
         calcBottom = pow(sqrt(n) * x, 3);
         u = calcTop / calcBottom;
-        sum += u;
+        sum += u; // adjust sum
         
     cout << u << endl;
     cout << "Sum is: " << sum << endl; // answer
