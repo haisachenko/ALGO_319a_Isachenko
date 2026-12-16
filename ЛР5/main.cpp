@@ -124,8 +124,8 @@ void task_Convergence26()
         calcBottom = pow(sqrt(n) * x, 3);
         u = calcTop / calcBottom;
         sum += u; // adjust sum
-        
+        }
     cout << u << endl;
     cout << "Sum is: " << sum << endl; // answer
-    }
+   
 }
