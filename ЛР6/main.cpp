@@ -16,9 +16,29 @@ void task_Array21();
 
 void task_Array108();
 
+
+const int N = 50;
+
+// This functions inserrs zeroes into the array.
+void doInsertNills(int arr[N], int n) {
+    
+    for (int i = 1; i <= n; i++) {
+        if (arr[i] > 0) {
+            n ++;
+            for (int j = n; j >= arr[i]; j--) 
+            arr[i] = arr[i - 1];
+        }
+        arr[i-1] = 0;
+        i++;
+    }
+}
+
 // General functions
 
-int inputPosInt(const string& prompt;) {
+
+
+// This inputs a positive int, like N, K, L.
+int inputPosInt(const string& prompt) {
     int value;
     while (true) {
         cout << prompt;
@@ -32,6 +52,7 @@ int inputPosInt(const string& prompt;) {
         }
 }
 
+// This inputs any integer, for arrays.
 int inputAnyInt(const string& prompt){
     int value;
     while (true) {
@@ -44,6 +65,25 @@ int inputAnyInt(const string& prompt){
     return value;
             }
         }
+}
+
+// This uses that thing above this one to fill the array.
+void inputArray(int in_arr[N], int &in_n){
+    in_n = inputPosInt("Amount of elements: ");
+    for (int i = 0; i < in_n; i++)
+        {
+        in_arr[i] = inputAnyInt("Element "+ to_string(i+1) + ": ");
+        }
+}
+
+// This vomits out the array, if needed.
+void outputArray (const int out_array[N], const int out_n) {
+    cout << "Array elements: " << endl;
+    for (int i = 0; i < out_n; i++)
+        {
+        cout << out_array[i] << " ";
+        }
+    cout << endl;
 }
 
 int main() 
@@ -63,8 +103,20 @@ default: cout << "Invalid Task. (Select 1 or 2, or -1 for Exit)" << endl; }
 
 while (menu != -1); // умова виконання: поки не -1
 return 0;
+}
 
-void task_Array108()
+
+void task_Array21() 
 {
-    cout << "Massive Cock" << endl;
+    cout << "eden was here";
+}
+
+void task_Array108() 
+{
+    int array[N];
+    int n;
+    inputArray(array, n);
+    outputArray(array, n);
+    doInsertNills(array, n);
+    outputArray(array, n);
 }
